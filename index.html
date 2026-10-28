@@ -220,6 +220,11 @@
     background: color-mix(in srgb, var(--warn) 7%, transparent); border-radius: 0 5px 5px 0;
   }
   .title-note strong { color: var(--warn); font-weight: 600; }
+  .title-note .note-sx { margin-top: 8px; padding-top: 8px; border-top: 1px dashed color-mix(in srgb, var(--warn) 40%, var(--line)); color: var(--text); }
+  .title-note .note-emph {
+    color: var(--text); font-weight: 700; padding: 1px 5px; border-radius: 3px;
+    background: color-mix(in srgb, var(--warn) 24%, transparent);
+  }
   .title-note s { color: var(--text-faint); text-decoration: line-through; text-decoration-thickness: 1.5px; }
   .tag.ratio-flat {
     color: #211705; background: var(--warn); border-color: var(--warn);
@@ -343,7 +348,7 @@
       <h1><span class="x4">4DX</span> / <span class="sx">ScreenX</span> Lineup Tracker</h1>
       <span class="who">
         <span id="whoLabel"></span>
-        <span class="updated">Updated on Oct 15, 2026</span>
+        <span class="updated">Updated on Oct 28, 2026</span>
       </span>
     </div>
   </header>
@@ -484,6 +489,7 @@ const RAW = [
 ["Dune: Part Three","WB","USA","New Release",true,false,"2026-12-16"],
 ["Jailer 2","Others","India","New Release",true,false,"2026-10-15"],
 ["Jumanji: Open World","Sony","USA","New Release",true,true,"2026-12-25"],
+["Inherit","GDH","Thailand","New Release",true,false,"2026-11-19"],
 ["Wildwood","Others","USA","New Release",true,false,"2026-10-21"],
 ["Hexed","Disney","USA","New Release",true,false,"2026-11-23"]
 ];
@@ -501,7 +507,8 @@ const NEW_ADDED = {
   "Ebenezer": "2026-10-06",
   "Dune: Part Three": "2026-10-07",
   "Jailer 2": "2026-10-07",
-  "Jumanji: Open World": "2026-10-15"
+  "Jumanji: Open World": "2026-10-15",
+  "Inherit": "2026-10-28"
 };
 const NEW_BADGE_DAYS = 14;
 
@@ -514,7 +521,16 @@ const RATIO_FLAT = new Set([
   "Once upon a time in the middle east (欢迎来龙餐馆)"
 ]);
 
+// Notes that only apply to ScreenX. Shown on the Both and ScreenX tabs,
+// hidden on the 4DX tab (and for any title that is not ScreenX-confirmed).
+const SX_NOTES = {
+  "Ramayana: Part 1":
+    "<strong>ScreenX:</strong> <span class=\"note-emph\">Scope wings only</span>. Please make sure the <span class=\"note-emph\">Scope center DCP</span> can be ordered for your screenings."
+};
+
 const TITLE_NOTES = {
+  "Ramayana: Part 1":
+    "<strong>Two versions available</strong><br>International Version (160 min) — from Nov 4<br>Director's Cut (195 min) — from Nov 5",
   "Attack on Titan: Crimson Bow and Arrow (Revival)":
     "<strong>Note:</strong> Available in 4DX, ScreenX, and 2D from October 23. A separate 4DX Enhanced Version code is also available. If there is exhibitor interest in a market without a local distributor, we can connect you with the Japanese distributor.",
   "Godzilla Minus Zero":
@@ -538,7 +554,8 @@ const DATA = RAW.map(r => ({
   fdx: r[4] === true,   // boolean only — never a status string
   sx: r[5] === true,    // boolean only — never a status string
   date: r[6],
-  note: TITLE_NOTES[r[0]] || ""
+  note: TITLE_NOTES[r[0]] || "",
+  sxNote: SX_NOTES[r[0]] || ""
 })).filter(d => d.fdx || d.sx); // belt-and-braces: drop any row confirmed in neither format
 
 // ---- Login ----
@@ -701,6 +718,14 @@ function init() {
 
   // Only ever reads the boolean fdx/sx fields — there is no other status
   // value in the data model that could accidentally render here.
+  // General note always shows; the ScreenX note only on Both / ScreenX tabs
+  // and only when the title is ScreenX-confirmed.
+  function noteHtml(d) {
+    const showSx = d.sxNote && d.sx && venue !== '4dx';
+    if (!d.note && !showSx) return '';
+    return `<div class="title-note">${d.note}${showSx ? `<div class="note-sx">${d.sxNote}</div>` : ''}</div>`;
+  }
+
   function formatBadges(d) {
     const parts = [];
     if ((venue === 'both' || venue === '4dx') && d.fdx) {
@@ -770,7 +795,7 @@ function init() {
             <span class="tag">${d.type}</span>
             ${RATIO_FLAT.has(d.title) ? '<span class="tag ratio-flat"><span class="ratio-flat-icon">⚠</span> Flat ratio</span>' : ''}
           </div>
-          ${d.note ? `<div class="title-note">${d.note}</div>` : ''}
+          ${noteHtml(d)}
         </div>
         <div class="badge-pair">${formatBadges(d)}</div>
       `;
