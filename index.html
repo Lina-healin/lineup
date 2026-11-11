@@ -162,9 +162,17 @@
   main { max-width: 900px; margin: 0 auto; padding: 16px 20px 40px; overflow-x: auto; }
   .month-group { margin-top: 22px; }
   .month-heading {
+    display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; cursor: pointer;
+    background: none; border: none; border-bottom: 1px solid var(--line); margin: 0 0 2px; padding: 0 0 8px;
     font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.08em;
-    color: var(--text-faint); padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 2px;
+    color: var(--text-faint);
   }
+  .month-heading:hover { color: var(--text-dim); }
+  .month-heading:focus-visible { outline: 2px solid color-mix(in srgb, var(--sx) 70%, transparent); outline-offset: 2px; border-radius: 4px; }
+  .mh-chevron { display: inline-block; font-size: .7rem; transition: transform .16s ease; }
+  .month-group.folded .mh-chevron { transform: rotate(-90deg); }
+  .mh-count { margin-left: auto; letter-spacing: 0; font-size: .7rem; color: var(--text-faint); }
+  .month-body[hidden] { display: none; }
   .row {
     display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center;
     padding: 12px 8px; border-bottom: 1px solid var(--line); border-radius: 8px;
@@ -179,28 +187,51 @@
   }
   .row.row-new:hover { background: color-mix(in srgb, var(--warn) 13%, var(--bg)); }
 
-  /* ---------- Special double-feature card ---------- */
-  .dune-card {
+  /* ---------- Pinned re-release cards ---------- */
+  .rr-card {
     margin: 4px 0 14px; padding: 16px 16px 14px; border-radius: 10px;
+    display: flex; flex-direction: column; gap: 10px;
     background: linear-gradient(135deg,
       color-mix(in srgb, var(--4dx) 10%, var(--bg-raised)),
       color-mix(in srgb, var(--sx) 10%, var(--bg-raised)));
     border: 1px solid color-mix(in srgb, var(--sx) 30%, var(--line));
     box-shadow: 0 10px 28px rgba(0,0,0,.12);
   }
-  .dune-card-head {
+  .rr-head {
     font-family: 'Bebas Neue', sans-serif; font-size: 1.15rem; letter-spacing: .03em;
-    margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   }
-  .dune-card-sub { font-size: .78rem; color: var(--text-dim); margin-bottom: 10px; }
-  .dune-card .title-note { margin: 0 0 12px; }
-  .dune-card-films { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-  .dune-film {
+  .rr-head + .rr-sub { margin-top: -6px; }
+  .rr-sub { font-size: .78rem; color: var(--text-dim); }
+  .rr-card .title-note { margin: 0; }
+  .rr-films { display: flex; flex-direction: column; gap: 8px; }
+  .rr-film {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 8px 10px; background: color-mix(in srgb, var(--bg) 60%, transparent); border-radius: 7px;
   }
-  .dune-film-title { font-weight: 600; font-size: .92rem; }
-  .dune-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rr-film-title { font-weight: 600; font-size: .92rem; }
+  .rr-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rr-card .badge-pair { flex-direction: row; align-self: center; }
+
+  /* Inline: slim single-title card (same colour tone, much less height) */
+  .rr-card.inline { padding: 11px 14px; gap: 6px; margin-bottom: 12px; }
+  .rr-card.inline .rr-head { flex-wrap: nowrap; }
+  .rr-card.inline .rr-head > span:first-child { min-width: 0; }
+  .rr-card.inline .rr-head-badges { margin-left: auto; flex-shrink: 0; }
+  @media (max-width: 560px) { .rr-card .rr-head { font-size: 1.05rem; } }
+  .rr-card.inline .rr-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .rr-card.inline .rr-meta .rr-sub { margin-left: 4px; }
+  .rr-card.inline .title-note { padding: 4px 8px; font-size: .74rem; }
+
+  /* Compact: quieter variant, closer to a normal row */
+  .rr-card.compact {
+    padding: 10px 12px; border-radius: 8px; margin-bottom: 10px; gap: 6px; box-shadow: none;
+    background: var(--bg-row-alt); border: 1px solid var(--line);
+  }
+  .rr-card.compact .rr-films { gap: 2px; }
+  .rr-card.compact .rr-film { padding: 4px 0; background: none; }
+  .rr-card.compact .rr-film-title { font-size: .88rem; font-weight: 500; }
+  .rr-card.compact .badge { padding: 3px 7px; font-size: .66rem; min-width: 40px; }
   .cell-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.78rem; color: var(--text-dim); white-space: nowrap; }
   .cell-title { min-width: 0; }
   .cell-title .t { font-size: 0.96rem; font-weight: 600; line-height: 1.3; }
@@ -348,7 +379,7 @@
       <h1><span class="x4">4DX</span> / <span class="sx">ScreenX</span> Lineup Tracker</h1>
       <span class="who">
         <span id="whoLabel"></span>
-        <span class="updated">Updated on Oct 28, 2026</span>
+        <span class="updated">Updated on Nov 11, 2026</span>
       </span>
     </div>
   </header>
@@ -459,8 +490,8 @@ const RAW = [
 ["Star Detective Precure!","TOEI","Japan","New Release",true,false,"2026-10-02"],
 ["Puella Magi Madoka Magica the Movie -Walpurgisnacht Rising-","Aniplex","Japan","New Release",true,false,"2026-10-03"],
 ["Other Mommy","Universal","USA","New Release",true,false,"2026-10-07"],
-["Wakas at Simula: The Trilogy Concert Finale","4DPLEX","Philippines","Concert & Live Event",true,true,"2026-10-07"],
-["Kuasa Gelap: Perjanjian Darah","Paragon Pictures","Indonesia","New Release",true,false,"2026-10-08"],
+["Wakas at Simula: The Trilogy Concert Finale In Cinemas","4DPLEX","Philippines","Concert & Live Event",true,true,"2026-10-07"],
+["Dominion of Darkness: Rephaim (Kuasa Gelap: Perjanjian Darah)","Paragon Pictures","Indonesia","New Release",true,false,"2026-10-08"],
 ["Dangerous Cops 1 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2026-10-09"],
 ["Girls und Panzer das Finale: Part 5","HAKUHODO DY Map","Japan","New Release",true,false,"2026-10-09"],
 ["Bullet Train 2","","Japan","New Release",true,true,"2026-10-14"],
@@ -471,7 +502,7 @@ const RAW = [
 ["Nakee 3: The Cursed War","M Studio","Thailand","New Release",true,false,"2026-10-22"],
 ["Attack on Titan: Crimson Bow and Arrow (Revival)","Pony Canyon","Japan","Revival & Anniversary",true,true,"2026-10-23"],
 ["Lovelive Bloom Garden Party","Bandai Namco","Japan","Concert & Live Event",true,false,"2026-10-23"],
-["ME MIN","Vietnam CGV","Vietnam","New Release",true,false,"2026-10-23"],
+["ME MIN","Vietnam CGV","Vietnam","New Release",true,false,"2026-11-27"],
 ["Ramayana: Part 1","Others","India","New Release",true,true,"2026-11-06"],
 ["How to Rob a Bank","Amazon MGM/Sony","USA","New Release",true,false,"2026-11-11"],
 ["Expelled from Paradise: Resonance from the Heart","TOEI","Japan","New Release",true,false,"2026-11-13"],
@@ -479,7 +510,7 @@ const RAW = [
 ["The Hunger Games: Sunrise on the Reaping","Lionsgate","USA","New Release",true,true,"2026-11-18"],
 ["Dangerous Cops 2 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2026-11-27"],
 ["Witch on the Holy Night","Aniplex","Japan","New Release",true,true,"2026-11-27"],
-["JSB 15th Anniversary Stadium Live \"JSB FOREVER ～ONE～\" THE MOVIE","","Global","Concert & Live Event",true,true,"2026-11-27"],
+["JSB 15th Anniversary Stadium Live \"JSB FOREVER ～ONE～\" THE MOVIE","","Japan","Concert & Live Event",true,true,"2026-11-27"],
 ["Violent Night 2","Universal","USA","New Release",true,false,"2026-12-02"],
 ["Dangerous Cops 3 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2026-12-11"],
 ["Avengers: Doomsday","Disney","USA","New Release",true,true,"2026-12-16"],
@@ -490,6 +521,17 @@ const RAW = [
 ["Jailer 2","Others","India","New Release",true,false,"2026-10-15"],
 ["Jumanji: Open World","Sony","USA","New Release",true,true,"2026-12-25"],
 ["Inherit","GDH","Thailand","New Release",true,false,"2026-11-19"],
+["2PM Concert “THE RETURN” in Cinemas","","Korea","Concert & Live Event",true,true,"2026-10-21"],
+["Wicker","Others","USA","New Release",true,false,"2026-10-23"],
+["No Escape (民宿惊魂)","Others","China","New Release",true,false,"2026-10-31"],
+["Attack on Titan: The Wings of Freedom (Revival)","Pony Canyon","Japan","Revival & Anniversary",true,false,"2026-11-07"],
+["White Blast (폭설)","Others","Korea","New Release",true,false,"2026-11-18"],
+["Love Test (试探)","Others","China","New Release",true,false,"2026-11-21"],
+["Doctor Who Day: The Satan Pit (Event)","Others","UK","Concert & Live Event",true,false,"2026-11-23"],
+["Takluk 2: Op Daulat","GSC Movies","Malaysia","New Release",true,false,"2026-11-26"],
+["RUNNING MAN VN 2026","Vietnam CGV","Vietnam","New Release",true,false,"2026-11-27"],
+["Astérix: Le Royaume de Nubie","Others","France","New Release",true,false,"2026-12-02"],
+["Die Hard (1988)","Disney","USA","Revival & Anniversary",true,false,"2026-12-11"],
 ["Wildwood","Others","USA","New Release",true,false,"2026-10-21"],
 ["Hexed","Disney","USA","New Release",true,false,"2026-11-23"]
 ];
@@ -508,7 +550,20 @@ const NEW_ADDED = {
   "Dune: Part Three": "2026-10-07",
   "Jailer 2": "2026-10-07",
   "Jumanji: Open World": "2026-10-15",
-  "Inherit": "2026-10-28"
+  "Inherit": "2026-10-28",
+  "2PM Concert “THE RETURN” in Cinemas": "2026-11-11",
+  "Wicker": "2026-11-11",
+  "No Escape (民宿惊魂)": "2026-11-11",
+  "Attack on Titan: The Wings of Freedom (Revival)": "2026-11-11",
+  "White Blast (폭설)": "2026-11-11",
+  "Love Test (试探)": "2026-11-11",
+  "Doctor Who Day: The Satan Pit (Event)": "2026-11-11",
+  "Takluk 2: Op Daulat": "2026-11-11",
+  "RUNNING MAN VN 2026": "2026-11-11",
+  "Astérix: Le Royaume de Nubie": "2026-11-11",
+  "Die Hard (1988)": "2026-11-11",
+  "DUNE_CARD": "2026-09-30",
+  "ODYSSEY_CARD": "2026-11-11"
 };
 const NEW_BADGE_DAYS = 14;
 
@@ -665,37 +720,68 @@ function init() {
 
   const regionClassMap = { Hollywood: "origin-Hollywood", Japan: "origin-Japan", Korea: "origin-Korea", China: "origin-China", SEA: "origin-SEA", India: "origin-India", Europe: "origin-Europe", Global: "origin-Global" };
 
-  // Pinned at the top of November: a global re-release rolling out market by
-  // market, so no single release date applies — shown as a special card
-  // instead of a normal dated row.
-  NEW_ADDED["DUNE_CARD"] = "2026-09-30";
-  const DUNE_FILMS = [
-    { title: "Dune: Part One", studio: "WB", region: "Hollywood", type: "Revival & Anniversary", fdx: true, sx: false },
-    { title: "Dune: Part Two", studio: "WB", region: "Hollywood", type: "Revival & Anniversary", fdx: true, sx: true }
+  // Pinned re-release cards. These roll out market by market, so no single
+  // release date applies: each card is sorted to the top of its month using an
+  // internal date (never displayed) instead of a normal dated row.
+  //   Cards with the same sortDate stack in `order` (lower = higher up).
+  const RERELEASE_CARDS = [
+    {
+      id: "odyssey", sortDate: "2026-12-01", order: 0, inline: true, newKey: "ODYSSEY_CARD",
+      head: "THE ODYSSEY — RE-RELEASE",
+      sub: "Early December — exact date varies by market.",
+      note: "<strong>Recommended for early-December programming.</strong>",
+      tags: ['<span class="tag origin-Hollywood">USA</span>', '<span class="tag">Revival &amp; Anniversary</span>'],
+      films: [
+        { title: "The Odyssey", studio: "Universal", region: "Hollywood", type: "Revival & Anniversary", fdx: true, sx: false }
+      ]
+    },
+    {
+      id: "dune", sortDate: "2026-12-01", order: 1, variant: "compact", newKey: "DUNE_CARD",
+      head: "DUNE: PART ONE &amp; PART TWO — RE-RELEASE",
+      sub: "",
+      note: "",
+      tags: ['<span class="tag origin-Hollywood">USA</span>', '<span class="tag">Revival &amp; Anniversary</span>'],
+      films: [
+        { title: "Dune: Part One", studio: "WB", region: "Hollywood", type: "Revival & Anniversary", fdx: true, sx: false },
+        { title: "Dune: Part Two", studio: "WB", region: "Hollywood", type: "Revival & Anniversary", fdx: true, sx: true }
+      ]
+    }
   ];
 
   // Card content follows the same venue tab / search / region / type filters
   // as normal rows, so it only lists films that match the current view.
-  function buildDuneCard(films) {
+  function buildReleaseCard(cfg, films) {
+    const newBadge = isNew(cfg.newKey) ? '<span class="badge-new">NEW</span>' : '';
+    // Single-title cards: no inner film row (it would just repeat the heading);
+    // the format badges sit on the heading line instead, so the card stays slim.
+    if (cfg.inline) {
+      const badges = films.map(f => formatBadges(f)).join('');
+      return `
+    <div class="rr-card inline">
+      <div class="rr-head">
+        <span>${cfg.head}</span>${newBadge}
+        <span class="badge-pair rr-head-badges">${badges}</span>
+      </div>
+      <div class="rr-meta">${cfg.tags.join('')}${cfg.sub ? `<span class="rr-sub">${cfg.sub}</span>` : ''}</div>
+      ${cfg.note ? `<div class="title-note">${cfg.note}</div>` : ''}
+    </div>`;
+    }
     const filmsHtml = films.map(f => `
-        <div class="dune-film">
-          <span class="dune-film-title">${f.title}</span>
+        <div class="rr-film">
+          <span class="rr-film-title">${f.title}</span>
           <span class="badge-pair">${formatBadges(f)}</span>
         </div>`).join('');
     return `
-    <div class="dune-card">
-      <div class="dune-card-head">
-        <span>DUNE: PART ONE &amp; PART TWO — GLOBAL RE-RELEASE</span>
-        ${isNew("DUNE_CARD") ? '<span class="badge-new">NEW</span>' : ''}
+    <div class="rr-card${cfg.variant ? ' ' + cfg.variant : ''}">
+      <div class="rr-head">
+        <span>${cfg.head}</span>
+        ${newBadge}
       </div>
-      <div class="dune-card-sub">Rolling out through November — exact date varies by market.</div>
-      <div class="title-note"><strong>Recommended scheduling window:</strong> week of Oct 28 – week of Nov 11.</div>
-      <div class="dune-card-films">${filmsHtml}
+      ${cfg.sub ? `<div class="rr-sub">${cfg.sub}</div>` : ''}
+      ${cfg.note ? `<div class="title-note">${cfg.note}</div>` : ''}
+      <div class="rr-films">${filmsHtml}
       </div>
-      <div class="dune-card-tags">
-        <span class="tag origin-Global">Global</span>
-        <span class="tag">Revival &amp; Anniversary</span>
-      </div>
+      <div class="rr-tags">${cfg.tags.join('')}</div>
     </div>`;
   }
 
@@ -737,6 +823,18 @@ function init() {
     return parts.join('');
   }
 
+  // Months before the viewer's current month are folded by default (past
+  // months). Searching expands everything so no match is hidden; a manual
+  // toggle is remembered while the page stays open.
+  const foldState = {};
+  const _now = new Date();
+  const CURRENT_MONTH_KEY = _now.getFullYear() + '-' + String(_now.getMonth() + 1).padStart(2, '0');
+  function isFolded(key, searching) {
+    if (searching) return false;
+    if (key in foldState) return foldState[key];
+    return key < CURRENT_MONTH_KEY;
+  }
+
   function render() {
     const q = document.getElementById('searchInput').value.trim().toLowerCase();
     const type = typeSel.value;
@@ -753,12 +851,13 @@ function init() {
 
     let rows = DATA.filter(matches);
 
-    // Special Dune card: sorted to the very top of November (2026-11-01 is
-    // internal only and never displayed), shown whenever any film matches.
-    const duneFilms = DUNE_FILMS.filter(matches);
-    if (duneFilms.length) rows.push({ special: 'dune', date: '2026-11-01', films: duneFilms });
+    // Pinned re-release cards: shown whenever any of their films matches.
+    RERELEASE_CARDS.forEach(cfg => {
+      const films = cfg.films.filter(matches);
+      if (films.length) rows.push({ special: cfg, date: cfg.sortDate, order: cfg.order, films });
+    });
 
-    rows.sort((a, b) => a.date.localeCompare(b.date));
+    rows.sort((a, b) => a.date.localeCompare(b.date) || (a.order || 0) - (b.order || 0));
 
     const main = document.getElementById('main');
     main.innerHTML = "";
@@ -770,20 +869,43 @@ function init() {
 
     let currentMonth = "";
     let groupEl = null;
+    let countEl = null;
+    let titleCount = 0;
     rows.forEach(d => {
       const m = MONTH_FMT(d.date);
       if (m !== currentMonth) {
         currentMonth = m;
+        titleCount = 0;
+        const key = d.date.slice(0, 7);
+        const folded = isFolded(key, !!q);
         const group = document.createElement('div');
-        group.className = 'month-group';
-        group.innerHTML = `<div class="month-heading">${m.toUpperCase()}</div>`;
+        group.className = 'month-group' + (folded ? ' folded' : '');
+        group.innerHTML = `
+          <button type="button" class="month-heading" aria-expanded="${!folded}">
+            <span class="mh-chevron" aria-hidden="true">▾</span>
+            <span class="mh-label">${m.toUpperCase()}</span>
+            <span class="mh-count"></span>
+          </button>
+          <div class="month-body"${folded ? ' hidden' : ''}></div>`;
+        const btn = group.querySelector('.month-heading');
+        const body = group.querySelector('.month-body');
+        btn.addEventListener('click', () => {
+          const nowFolded = !group.classList.contains('folded');
+          group.classList.toggle('folded', nowFolded);
+          body.hidden = nowFolded;
+          btn.setAttribute('aria-expanded', String(!nowFolded));
+          foldState[key] = nowFolded;
+        });
         main.appendChild(group);
-        groupEl = group;
+        groupEl = body;
+        countEl = group.querySelector('.mh-count');
       }
-      if (d.special === 'dune') {
-        groupEl.insertAdjacentHTML('beforeend', buildDuneCard(d.films));
+      if (d.special) {
+        groupEl.insertAdjacentHTML('beforeend', buildReleaseCard(d.special, d.films));
         return;
       }
+      titleCount++;
+      countEl.textContent = titleCount + (titleCount === 1 ? ' title' : ' titles');
       const row = document.createElement('div');
       row.className = 'row' + (isNew(d.title) ? ' row-new' : '');
       row.innerHTML = `
