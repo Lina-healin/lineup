@@ -245,6 +245,7 @@
   .tag.origin-India { color: #C98BD8; border-color: #3d2a4a; }
   .tag.origin-Europe { color: #8FA6C9; border-color: #26344a; }
   .tag.origin-Global { color: #D8C86F; border-color: #4a4324; }
+  .tag.origin-Taiwan { color: #6FC4C4; border-color: #1f4a4a; }
   .title-note {
     margin-top: 7px; font-size: 0.76rem; line-height: 1.45; color: var(--text-dim);
     padding: 6px 8px; border-left: 2px solid var(--warn);
@@ -379,7 +380,7 @@
       <h1><span class="x4">4DX</span> / <span class="sx">ScreenX</span> Lineup Tracker</h1>
       <span class="who">
         <span id="whoLabel"></span>
-        <span class="updated">Updated on Nov 24, 2026</span>
+        <span class="updated">Updated on Dec 4, 2026</span>
       </span>
     </div>
   </header>
@@ -534,6 +535,18 @@ const RAW = [
 ["Die Hard (1988)","Disney","USA","Revival & Anniversary",true,false,"2026-12-11"],
 ["Children of Blood and Bone","Paramount","USA","New Release",true,false,"2027-01-13"],
 ["The Beekeeper 2","Amazon / MGM","USA","New Release",true,true,"2027-01-13"],
+["Spider-Man: Brand New Day","Sony","USA","New Release",true,true,"2026-12-03"],
+["Monkey King (2026) (西游记之真假美猴王)","Others","China","New Release",true,false,"2026-12-05"],
+["River","Universal","USA","New Release",true,false,"2027-01-15"],
+["The Tunnel Curse (辛亥隧道)","Others","Taiwan","New Release",true,false,"2027-01-20"],
+["Ice Age: Boiling Point","Disney","USA","New Release",true,false,"2027-02-03"],
+["Narnia: The Magician’s Nephew","Netflix","USA","New Release",true,false,"2027-02-10"],
+["Dangerous Cops 5 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2027-02-11"],
+["Dangerous Cops 6 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2027-02-19"],
+["KING OF PRISM -Your Endless Call- (Revival)","Avex","Japan","Revival & Anniversary",true,true,"2027-02-19"],
+["Star Wars: Episode IV - A New Hope (50th anniversary)","Disney","USA","Revival & Anniversary",true,false,"2027-02-19"],
+["Dangerous Cops 7 (Revival)","TOEI","Japan","Revival & Anniversary",true,false,"2027-03-05"],
+["Godzilla x Kong: Supernova","WB","USA","New Release",true,true,"2027-03-24"],
 ["Wildwood","Others","USA","New Release",true,false,"2026-10-21"],
 ["Hexed","Disney","USA","New Release",true,false,"2026-11-23"]
 ];
@@ -566,6 +579,18 @@ const NEW_ADDED = {
   "Die Hard (1988)": "2026-11-11",
   "Children of Blood and Bone": "2026-11-24",
   "The Beekeeper 2": "2026-11-24",
+  "Spider-Man: Brand New Day": "2026-12-04",
+  "Monkey King (2026) (西游记之真假美猴王)": "2026-12-04",
+  "River": "2026-12-04",
+  "The Tunnel Curse (辛亥隧道)": "2026-12-04",
+  "Ice Age: Boiling Point": "2026-12-04",
+  "Narnia: The Magician’s Nephew": "2026-12-04",
+  "Dangerous Cops 5 (Revival)": "2026-12-04",
+  "Dangerous Cops 6 (Revival)": "2026-12-04",
+  "KING OF PRISM -Your Endless Call- (Revival)": "2026-12-04",
+  "Star Wars: Episode IV - A New Hope (50th anniversary)": "2026-12-04",
+  "Dangerous Cops 7 (Revival)": "2026-12-04",
+  "Godzilla x Kong: Supernova": "2026-12-04",
   "DUNE_CARD": "2026-09-30",
   "ODYSSEY_CARD": "2026-11-11"
 };
@@ -588,6 +613,8 @@ const SX_NOTES = {
 };
 
 const TITLE_NOTES = {
+  "Spider-Man: Brand New Day":
+    "<strong>Note:</strong> Extended version also available — “Spider-Man: (Brand New) Brand New Day”.",
   "Ramayana: Part 1":
     "<strong>Two versions available</strong><br>International Version (160 min) — from Nov 4<br>Director's Cut (195 min) — from Nov 5",
   "Attack on Titan: Crimson Bow and Arrow (Revival)":
@@ -599,11 +626,11 @@ const TITLE_NOTES = {
 const ORIGIN_TO_REGION = {
   USA: "Hollywood", Japan: "Japan", Korea: "Korea", China: "China",
   Thailand: "SEA", Malaysia: "SEA", Philippines: "SEA", Indonesia: "SEA", Vietnam: "SEA",
-  India: "India", Sweden: "Europe", France: "Europe", UK: "Europe", Global: "Global"
+  India: "India", Taiwan: "Taiwan", Sweden: "Europe", France: "Europe", UK: "Europe", Global: "Global"
 };
 const REGION_LABEL = {
   Hollywood: "Hollywood (USA)", Japan: "Japan", Korea: "Korea", China: "China",
-  SEA: "Southeast Asia", India: "India", Europe: "Europe", Global: "Global / Event"
+  SEA: "Southeast Asia", India: "India", Taiwan: "Taiwan", Europe: "Europe", Global: "Global / Event"
 };
 
 const DATA = RAW.map(r => ({
@@ -722,7 +749,7 @@ function init() {
     typeSel.appendChild(o);
   });
 
-  const regionClassMap = { Hollywood: "origin-Hollywood", Japan: "origin-Japan", Korea: "origin-Korea", China: "origin-China", SEA: "origin-SEA", India: "origin-India", Europe: "origin-Europe", Global: "origin-Global" };
+  const regionClassMap = { Hollywood: "origin-Hollywood", Japan: "origin-Japan", Korea: "origin-Korea", China: "origin-China", SEA: "origin-SEA", India: "origin-India", Taiwan: "origin-Taiwan", Europe: "origin-Europe", Global: "origin-Global" };
 
   // Pinned re-release cards. These roll out market by market, so no single
   // release date applies: each card is sorted to the top of its month using an
