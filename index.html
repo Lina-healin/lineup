@@ -380,7 +380,7 @@
       <h1><span class="x4">4DX</span> / <span class="sx">ScreenX</span> Lineup Tracker</h1>
       <span class="who">
         <span id="whoLabel"></span>
-        <span class="updated">Updated on Dec 15, 2026</span>
+        <span class="updated">Updated on Dec 23, 2026</span>
       </span>
     </div>
   </header>
@@ -532,6 +532,15 @@ const RAW = [
 ["Die Hard (1988)","Disney","USA","Revival & Anniversary",true,false,"2026-12-11"],
 ["Children of Blood and Bone","Paramount","USA","New Release",true,false,"2027-01-13"],
 ["The Beekeeper 2","Amazon / MGM","USA","New Release",true,true,"2027-01-13"],
+["King","Others","India","New Release",true,false,"2026-12-31"],
+["Maydayland: Encore of Yesterday","CJ 4DPLEX","Taiwan","New Release",true,true,"2026-12-31"],
+["Lin Chong: Wind and Snow Mountain Shrine (林冲：风雪山神庙)","Enlight","China","New Release",true,false,"2026-12-31"],
+["Live Long (活久久)","Others","China","New Release",true,false,"2026-12-31"],
+["GATTO","Disney","USA","New Release",true,false,"2027-03-03"],
+["The Exorcist: Martyrs","Universal","USA","New Release",true,false,"2027-03-10"],
+["Sonic the Hedgehog 4","Paramount","USA","New Release",true,false,"2027-03-17"],
+["Godzilla x Kong: Supernova","WB","USA","New Release",true,true,"2027-03-24"],
+["Chiikawa: The Secret of Mermaid Island (2027 Re-release)","TOHO","Japan","Revival & Anniversary",false,true,"2027-01-01"],
 ["Spider-Man: Brand New Day","Sony","USA","New Release",true,true,"2026-12-03"],
 ["Monkey King (2026) (西游记之真假美猴王)","Others","China","New Release",true,false,"2026-12-05"],
 ["River","Universal","USA","New Release",true,false,"2027-01-15"],
@@ -539,10 +548,10 @@ const RAW = [
 ["Ice Age: Boiling Point","Disney","USA","New Release",true,false,"2027-02-05"],
 ["Narnia: The Magician’s Nephew","Netflix","USA","New Release",true,false,"2027-02-10"],
 ["Star Wars: Episode IV - A New Hope (50th anniversary)","Disney","USA","Revival & Anniversary",true,false,"2027-02-19"],
-["Godzilla x Kong: Supernova","WB","USA","New Release",true,true,"2027-03-24"],
 ["Slayground","A24/Sony","USA","New Release",true,false,"2027-01-28"],
 ["LOẠN THẾ: NGHĨA KHÍ ANH HÙNG (TURBULENT TIMES: THE HERO’S SENSE OF JUSTICE)","Vietnam CGV","Vietnam","New Release",true,false,"2027-02-06"],
 ["Wondering Earth 3 (流浪地球 3)","Others","China","New Release",true,true,"2027-02-06"],
+["K-Pop: The Debut","Paramount","USA","New Release",false,true,"2027-02-24"],
 ["Wildwood","Others","USA","New Release",true,false,"2026-10-21"],
 ["Hexed","Disney","USA","New Release",true,false,"2026-11-23"]
 ];
@@ -576,14 +585,23 @@ const NEW_ADDED = {
   "Children of Blood and Bone": "2026-11-24",
   "The Beekeeper 2": "2026-11-24",
   "Spider-Man: Brand New Day": "2026-12-04",
+  "Chiikawa: The Secret of Mermaid Island (2027 Re-release)": "2026-12-23",
+  "King": "2026-12-23",
+  "Maydayland: Encore of Yesterday": "2026-12-23",
+  "Lin Chong: Wind and Snow Mountain Shrine (林冲：风雪山神庙)": "2026-12-23",
+  "Live Long (活久久)": "2026-12-23",
+  "GATTO": "2026-12-23",
+  "The Exorcist: Martyrs": "2026-12-23",
+  "Sonic the Hedgehog 4": "2026-12-23",
+  "Godzilla x Kong: Supernova": "2026-12-23",
   "Monkey King (2026) (西游记之真假美猴王)": "2026-12-04",
   "River": "2026-12-04",
   "The Tunnel Curse (辛亥隧道)": "2026-12-04",
   "Ice Age: Boiling Point": "2026-12-04",
   "Narnia: The Magician’s Nephew": "2026-12-04",
   "Star Wars: Episode IV - A New Hope (50th anniversary)": "2026-12-04",
-  "Godzilla x Kong: Supernova": "2026-12-04",
   "Slayground": "2026-12-15",
+  "K-Pop: The Debut": "2026-12-16",
   "LOẠN THẾ: NGHĨA KHÍ ANH HÙNG (TURBULENT TIMES: THE HERO’S SENSE OF JUSTICE)": "2026-12-15",
   "Wondering Earth 3 (流浪地球 3)": "2026-12-15",
   "DUNE_CARD": "2026-09-30",
@@ -608,6 +626,10 @@ const SX_NOTES = {
 };
 
 const TITLE_NOTES = {
+  "Chiikawa: The Secret of Mermaid Island (2027 Re-release)":
+    "<strong>Note:</strong> First-ever ScreenX release for Chiikawa.",
+  "King":
+    "<strong>Note:</strong> Released Dec 24 — international 4DX available only from the 2nd week (Dec 31).",
   "Spider-Man: Brand New Day":
     "<strong>Note:</strong> Extended version also available — “Spider-Man: (Brand New) Brand New Day”.",
   "Ramayana: Part 1":
